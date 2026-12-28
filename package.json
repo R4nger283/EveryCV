@@ -1,0 +1,18 @@
+{
+  "name": "everycv",
+  "version": "1.0.0",
+  "description": "Write your CV and cover letter, pick a layout, download the PDF. One file, works offline.",
+  "homepage": "https://r4nger283.github.io/EveryCV/",
+  "repository": "github:R4nger283/EveryCV",
+  "license": "MIT",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "node tools/build.mjs",
+    "test": "node tools/test.mjs",
+    "pictures": "node tools/pictures.mjs"
+  },
+  "devDependencies": {
+    "playwright": "1.66.1"
+  }
+}

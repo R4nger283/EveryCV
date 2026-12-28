@@ -1,0 +1,141 @@
+/* The CV itself. --k is the text size and --g the spacing the user picked; the colours come from sheet.js.
+   pdf.js draws backgrounds, solid borders, pictures and text from this, nothing else: no shadows,
+   gradients, ::before or text-transform in here. */
+
+:root { --page-width: 210mm; --page-height: 297mm; }
+.us { --page-width: 215.9mm; --page-height: 279.4mm; }
+
+.sheet {
+  position: relative; display: flex; flex-direction: column;
+  width: var(--page-width); height: var(--page-height); overflow: hidden;
+  background: #fff; color: #1f272b;
+  font-size: calc(10pt * var(--k)); line-height: 1.42; font-weight: 400;
+  text-align: start; text-rendering: geometricPrecision; font-kerning: normal; font-variant-ligatures: none;
+  overflow-wrap: anywhere; hyphens: manual;
+  -webkit-text-size-adjust: 100%; text-size-adjust: 100%;
+  -webkit-print-color-adjust: exact; print-color-adjust: exact;
+}
+.sheet, .sheet * { box-sizing: border-box; }
+.sheet h1, .sheet h2 { margin: 0; font-weight: 600; }
+.sheet a { color: inherit; text-decoration: none; }
+
+.sheet .col { flex: 1; min-width: 0; min-height: 0; }
+.sheet .col > :first-child { margin-top: 0; }
+
+.sheet h1 { font-size: 2.5em; line-height: 1.1; letter-spacing: -.012em; }
+.sheet .title { margin-top: 1mm; font-size: 1.22em; line-height: 1.3; }
+.sheet .contact { display: flex; flex-wrap: wrap; gap: .6mm 5mm; margin-top: 2.4mm; font-size: .94em; color: #47535a; }
+.sheet .contact + .contact { margin-top: .6mm; }
+
+.sheet h2.b { margin-top: calc(6.2mm * var(--g)); margin-bottom: calc(2mm * var(--g)); font-size: 1.16em; line-height: 1.3; color: var(--ink); }
+.sheet .entry { margin-top: calc(3.6mm * var(--g)); }
+.sheet h2.b + .b { margin-top: 0; }
+.sheet .row { display: flex; justify-content: space-between; gap: 5mm; }
+.sheet .name { min-width: 0; font-weight: 600; }
+.sheet .date { flex: none; font-size: .94em; line-height: 1.51; color: #47535a; }
+.sheet .place { color: #47535a; }
+.sheet .link { font-size: .94em; color: var(--ink); }
+.sheet .level { font-size: .9em; color: #55626a; }
+.sheet .p, .sheet .li { margin-top: calc(.9mm * var(--g)); }
+.sheet .lead { font-size: 1.05em; line-height: 1.48; }
+.sheet .li { display: grid; grid-template-columns: 3.6mm 1fr; }
+.sheet .li .t { grid-column: 2; }
+.sheet .more { margin-top: 0; }
+.sheet .cells { display: grid; column-gap: 6mm; margin-top: calc(1.8mm * var(--g)); }
+.sheet .three { grid-template-columns: repeat(3, 1fr); }
+.sheet .two { grid-template-columns: repeat(2, 1fr); }
+.sheet .number { position: absolute; display: flex; gap: 3mm; inset-inline-end: 18mm; bottom: 7mm; max-width: 50%; font-size: 8pt; line-height: 1.3; color: #55626a; }
+.sheet .number :first-child { min-width: 0; }
+
+.sheet .photo { position: relative; flex: none; width: 27.2mm; height: 34mm; overflow: hidden; }
+.sheet .photo img { position: absolute; max-width: none; }
+
+/* Simple */
+.t-plain { padding: 17mm 18mm 17mm; }
+.t-plain .head { display: flex; justify-content: space-between; gap: 8mm; }
+.t-plain .title { color: var(--ink); }
+.t-plain .head + .lead { margin-top: calc(4.6mm * var(--g)); }
+.t-plain h2.b { padding-bottom: .9mm; border-bottom: .25mm solid #c5cdd1; }
+
+/* Sidebar */
+.t-side { flex-direction: row-reverse; }
+.t-side .main { flex: 1; min-width: 0; display: flex; padding-block: 16mm 17mm; padding-inline: 11mm 15mm; }
+.t-side .aside { flex: none; width: 64mm; display: flex; flex-direction: column; background: var(--fill); color: var(--on); }
+.t-side .photo { width: 64mm; height: 64mm; }
+.t-side .aside .col { margin-block: 16mm 17mm; margin-inline: 10mm 8mm; }
+.t-side .aside .photo + .col { margin-top: 9mm; }
+.t-side h1 { font-size: 2.7em; }
+.t-side .head .title { color: var(--ink); }
+.t-side .head + .lead { margin-top: calc(4.6mm * var(--g)); }
+.t-side .aside h2.b { margin-top: calc(7mm * var(--g)); color: var(--on); }
+.t-side .aside .level { color: var(--on-soft); }
+.sheet .fact { margin-top: calc(1.9mm * var(--g)); }
+.sheet .pair { margin-top: calc(2.1mm * var(--g)); }
+.sheet .pair .name { font-weight: 400; }
+.sheet .bar { display: flex; gap: .8mm; margin-top: .9mm; }
+.sheet .bar i { flex: 1; height: .9mm; background: #ccd4d8; }
+.sheet .bar i.on { background: var(--ink); }
+.t-side .bar i { background: var(--on-line); }
+.t-side .bar i.on { background: var(--on); }
+
+/* Columns */
+.t-split { padding: 17mm 18mm 17mm; }
+.t-split .b { margin-inline-start: 50mm; }
+.t-split .beside { display: grid; grid-template-columns: 44mm 1fr; column-gap: 6mm; margin-inline-start: 0; margin-top: calc(5.4mm * var(--g)); padding-top: calc(3.2mm * var(--g)); border-top: .25mm solid #c5cdd1; }
+.t-split .beside .b { margin: 0; }
+.t-split .beside.head { margin-top: 0; padding-top: 0; border-top: 0; }
+.t-split .beside h2 { font-size: 1.06em; line-height: 1.34; color: var(--ink); }
+.t-split .left { font-size: .92em; }
+.t-split .left > * + * { margin-top: 3.2mm; }
+.t-split .left .list > * + * { margin-top: .5mm; }
+.t-split .left .level { font-size: 1em; }
+.t-split .beside.head .title + .lead { margin-top: calc(3.6mm * var(--g)); }
+.t-split .beside.head .lead + .lead { margin-top: calc(.9mm * var(--g)); }
+.t-split h1 { font-size: 2.9em; line-height: 1.04; letter-spacing: -.02em; }
+.t-split .title { margin-top: 1.6mm; }
+
+/* Banner */
+.t-band .band { flex: none; display: flex; align-items: center; justify-content: space-between; gap: 10mm; padding: 12mm 18mm; background: var(--fill); color: var(--on); }
+.t-band h1 { font-size: 2.9em; line-height: 1.06; letter-spacing: -.02em; }
+.t-band .band .title { color: var(--on-soft); }
+.t-band .band .contact { margin-top: 4mm; color: var(--on); }
+.t-band .photo { width: 32mm; height: 40mm; }
+.t-band .body { flex: 1; min-height: 0; display: flex; gap: 11mm; padding: 16mm 18mm 17mm; }
+.t-band .band + .body { padding-top: 10mm; }
+.t-band .body .col:last-child { flex: none; width: 46mm; }
+
+/* Classic */
+.t-classic { padding: 18mm 21mm 18mm; }
+.t-classic .head { text-align: center; }
+.t-classic .head { display: flex; flex-direction: column-reverse; align-items: center; gap: 4mm; }
+.t-classic h1 { font-size: 2.6em; font-weight: 400; letter-spacing: 0; }
+.t-classic .title { font-size: 1.14em; color: var(--ink); }
+.t-classic .contact { justify-content: center; }
+.t-classic h2.b { padding-bottom: 1mm; border-bottom: .25mm solid var(--ink); font-size: .98em; letter-spacing: .09em; }
+.t-classic .number { inset-inline-end: 21mm; }
+
+/* The cover letter: the head of the CV, then one column of text with wider margins. */
+.letter .meta { display: flex; justify-content: space-between; gap: 8mm; font-size: 1.06em; line-height: 1.42; }
+.letter .meta > * { min-width: 0; }
+.letter .meta .date { flex: 0 1 auto; max-width: 50%; font-size: 1em; line-height: inherit; text-align: end; }
+.letter .head + .b { margin-top: calc(9mm * var(--g)); }
+.letter .subject { margin-top: calc(9mm * var(--g)); font-size: 1.18em; line-height: 1.3; font-weight: 600; color: var(--ink); }
+.letter .p, .letter .li { margin-top: 0; font-size: 1.06em; line-height: 1.5; }
+.letter .gap { margin-top: calc(3.4mm * var(--g)); }
+.letter .closing { margin-top: calc(6mm * var(--g)); }
+.letter .sign { margin-top: calc(3mm * var(--g)); font-size: 1.06em; font-weight: 600; }
+.letter:is(.t-plain, .t-classic) { padding-inline: 24mm; }
+.letter:is(.t-plain, .t-classic) .head { padding-bottom: 5.5mm; border-bottom: .25mm solid #c5cdd1; }
+.letter.t-classic .head { border-bottom-color: var(--ink); }
+.letter.t-band :is(.band, .body) { padding-inline: 24mm; }
+.letter.t-band .body .col:last-child { display: none; }
+.letter.t-split .beside { position: relative; }
+.letter.t-split .beside > .b { grid-column: 2; }
+.letter.t-split .meta { position: absolute; inset-inline-start: 0; top: calc(3.2mm * var(--g)); width: 44mm; flex-direction: column; gap: 3mm; font-size: .98em; }
+.letter.t-split .meta .date { max-width: none; text-align: start; }
+.letter:is(.t-plain, .t-classic, .t-band) .number { inset-inline-end: 24mm; }
+
+/* Joined letters must not be pulled apart, and tall ones need more room between two lines. */
+.sheet:is(:lang(ar), :lang(hi)) :is(h1, h2) { letter-spacing: 0; }
+.sheet:is(:lang(ar), :lang(hi)) h1 { line-height: 1.35; }
+.sheet:lang(vi) h1 { line-height: 1.2; }

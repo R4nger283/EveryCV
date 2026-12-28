@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<!--policy-->
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>EveryCV: Free CV and resume maker</title>
+<meta name="description" content="Write your CV and cover letter, pick a layout, download the PDF. No account, no fees, and what you type stays on your device.">
+<meta name="theme-color" content="#14312a">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="en_GB">
+<meta property="og:title" content="EveryCV">
+<meta property="og:description" content="Write your CV and cover letter, pick a layout, download the PDF. No account, no fees.">
+<meta property="og:url" content="https://r4nger283.github.io/EveryCV/">
+<meta property="og:image" content="https://r4nger283.github.io/EveryCV/share.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='5' fill='%232b5749'/%3E%3Cpath d='M8 5h16v22H8z' fill='%23fff'/%3E%3Cpath d='M11 9h7v2h-7z' fill='%2314312a'/%3E%3Cpath d='M11 14h10v1.5H11zM11 17.5h10V19H11zM11 21h6v1.5h-6z' fill='%2389a097'/%3E%3C/svg%3E">
+<!--style-->
+</head>
+<body data-tab="info">
+
+<header class="top">
+  <h1 id="title">EveryCV</h1>
+  <p id="saved" role="status"></p>
+  <button type="button" class="bar-button" id="cvs-button" data-label="cvs" aria-controls="cvs" aria-expanded="false"><span id="cvs-name" aria-hidden="true"></span></button>
+  <label class="bar-button language" id="language-box"><span id="language-name" aria-hidden="true"></span><select id="language" data-label="language"></select></label>
+  <div class="menu-box">
+    <button type="button" id="menu-button" data-label="more" aria-expanded="false" aria-controls="menu"></button>
+    <div id="menu" hidden>
+      <button type="button" id="cvs-item"></button>
+      <button type="button" id="save-file" data-say="saveFile"></button>
+      <label><span data-say="openFile"></span><input type="file" id="open-file" class="unseen" accept=".json,application/json"></label>
+      <button type="button" id="both" data-say="together" hidden></button>
+      <button type="button" id="print-button" data-say="print"></button>
+      <button type="button" id="clear" data-say="clear"></button>
+    </div>
+  </div>
+  <button type="button" id="pdf" data-label="pdf"><span class="short">PDF</span><span class="long" data-say="pdf"></span></button>
+</header>
+
+<nav class="tabs" role="tablist" aria-labelledby="title">
+  <button type="button" role="tab" id="tab-info" data-tab="info" aria-controls="info" data-say="info"></button>
+  <button type="button" role="tab" id="tab-letter" data-tab="letter" aria-controls="letter" data-say="letter"></button>
+  <button type="button" role="tab" id="tab-look" data-tab="look" aria-controls="look" data-say="look"></button>
+  <button type="button" role="tab" id="tab-preview" data-tab="preview" aria-controls="preview" data-say="preview"></button>
+</nav>
+
+<main>
+  <div id="info" class="pane" role="tabpanel" aria-labelledby="tab-info"></div>
+  <div id="letter" class="pane" role="tabpanel" aria-labelledby="tab-letter"></div>
+  <div id="look" class="pane" role="tabpanel" aria-labelledby="tab-look"></div>
+  <div id="cvs" class="pane" role="region" data-label="cvs"></div>
+  <div id="preview" role="region" data-label="preview" tabindex="0">
+    <div class="mat" id="mat">
+      <div class="mat-line"><div class="switch" id="switch" role="group" data-label="preview" hidden><button type="button" data-part="cv">CV</button><button type="button" data-part="letter" data-say="letter"></button></div><p id="page-count" aria-live="polite"></p><button type="button" id="fit" data-say="fit" hidden></button></div>
+      <div id="pages"></div>
+    </div>
+  </div>
+</main>
+
+<div id="toast" role="status"></div>
+<div id="bench" aria-hidden="true"></div>
+<div id="print" aria-hidden="true"></div>
+<noscript>This page needs JavaScript. Please switch it on in your browser.</noscript>
+<!--script-->
+</body>
+</html>
